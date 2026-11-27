@@ -1,0 +1,14 @@
+# Cabal and GHC build products
+/dist-newstyle/
+/dist/
+*.hi
+*.o
+*.dyn_hi
+*.dyn_o
+*.hie
+
+# Local tooling and machine-specific settings
+/.ghc.environment.*
+/cabal.project.local
+/cabal.project.local~
+/.stack-work/

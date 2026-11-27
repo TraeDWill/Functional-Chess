@@ -1,0 +1,30 @@
+cabal-version: 2.4
+name: mini-chess
+version: 0.1.0.0
+synopsis: A small chess scenario learning project
+build-type: Simple
+extra-source-files:
+    README.md
+    static/style.css
+
+library
+    hs-source-dirs: src
+    exposed-modules:
+        Chess.Types
+        Chess.Board
+        Chess.Rules
+        Chess.Scenarios
+        App.State
+        UI
+    build-depends: base >=4.14 && <5
+    default-language: Haskell2010
+    ghc-options: -Wall
+
+executable mini-chess
+    hs-source-dirs: app
+    main-is: Main.hs
+    build-depends:
+        base >=4.14 && <5,
+        mini-chess
+    default-language: Haskell2010
+    ghc-options: -Wall
