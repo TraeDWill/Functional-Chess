@@ -1,5 +1,5 @@
 -- | Shared chess data types.
-export module Chess.Types () where
+module Chess.Types where
 
 -- TODO: Define colours, piece types, pieces, positions, and moves.
 data Color = White | Black deriving (Eq, Show)
