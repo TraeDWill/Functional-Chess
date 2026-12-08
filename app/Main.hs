@@ -1,5 +1,6 @@
 module Main (main) where
 
--- TODO: Start the interface once the chess logic and UI are ready.
+import UI (runApp)
+
 main :: IO ()
-main = putStrLn "Mini Chess: project scaffold ready."
+main = runApp

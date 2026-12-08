@@ -1,5 +1,6 @@
 -- | Three fixed scenarios, separate from the normal starting board.
-module Chess.Scenarios (scenario1, scenario2, scenario3, scenarios) where
+module Chess.Scenarios
+    (scenario1, scenario2, scenario3, scenarios, Objective(..), Scenario(..), gameScenarios) where
 
 import Chess.Board (initialBoard)
 import Chess.Types
@@ -45,6 +46,29 @@ scenario3 = boardWithMovedPieces
 -- | These three presets do not include initialBoard.
 scenarios :: [Board]
 scenarios = [scenario1, scenario2, scenario3]
+
+data Objective = AnyLegalMove | MoveTo PieceType Position | GiveCheck | CapturePiece
+    deriving (Eq, Show)
+
+data Scenario = Scenario
+    { scenarioName :: String
+    , scenarioBoard :: Board
+    , movingColor :: Color
+    , objectiveText :: String
+    , objective :: Objective
+    } deriving (Eq, Show)
+
+gameScenarios :: [Scenario]
+gameScenarios =
+    [ Scenario "Starting board" initialBoard White
+        "Make any legal move." AnyLegalMove
+    , Scenario "Kings, queens, rook and bishop" scenario1 White
+        "Put Black's king in check. Try the queen from 4 1 to 1 4." GiveCheck
+    , Scenario "A few pawns moved" scenario2 Black
+        "Move the pawn from 1 7 to 1 6." (MoveTo Pawn (2, 0))
+    , Scenario "Developed position" scenario3 White
+        "Capture a Black piece. Try the bishop from 3 4 to 6 7." CapturePiece
+    ]
 
 -- Build every square; lookup returns Nothing for positions without a piece.
 boardFromPieces :: [(Position, Piece)] -> Board
