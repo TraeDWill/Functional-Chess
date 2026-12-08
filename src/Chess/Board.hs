@@ -16,20 +16,24 @@ initialBoard =
     pawnRank color = replicate 8 (Just (Piece color Pawn))
 
 -- | Turn an 8-by-8 board into text without changing it.
--- Each square has three characters of space, including empty squares.
+-- Each square has five characters of space, including empty squares.
 renderBoard :: Board -> String
 renderBoard chessBoard =
-    unlines (header : border : concat (zipWith renderRow [8, 7 .. 1] chessBoard))
+    unlines ((header : border : concat (zipWith renderRow [8, 7 .. 1] chessBoard)) ++ [header])
   where
-    header = "    1   2   3   4   5   6   7   8"
-    border = "  +" ++ concat (replicate 8 "---+")
+    header = "     1     2     3     4     5     6     7     8"
+    border = "  +" ++ concat (replicate 8 "-----+")
 
     renderRow :: Int -> [Maybe Piece] -> [String]
     renderRow label squares =
-        [show label ++ " |" ++ concatMap renderSquare squares, border]
+        [show label ++ " |" ++ concatMap renderSquare squares ++ " " ++ show label, border]
 
 renderSquare :: Maybe Piece -> String
-renderSquare square = " " ++ [pieceCharacter square] ++ " |"
+renderSquare Nothing = "     |"
+renderSquare square@(Just (Piece color _)) =
+    " " ++ prefix ++ [pieceCharacter square] ++ " |"
+  where
+    prefix = if color == White then "W-" else "B-"
 
 pieceCharacter :: Maybe Piece -> Char
 pieceCharacter Nothing = ' '

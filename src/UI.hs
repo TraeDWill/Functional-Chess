@@ -17,7 +17,9 @@ runApp = do
     case input of
         Nothing -> pure ()
         Just _ -> do
-            putStrLn "Enter locations as x y, using the board labels from 1 to 8."
+            putStrLn "W- = White, B- = Black. For example: W-R is a White rook."
+            putStrLn "P = Pawn, R = Rook, k = Knight, B = Bishop, Q = Queen, K = King."
+            putStrLn "Enter coordinates as number space number (x y), for example: 5 2. Use board labels 1 to 8."
             completed <- runScenarios 1 gameScenarios
             if completed then finishMenu else pure ()
 
@@ -26,13 +28,13 @@ runScenarios _ [] = pure True
 runScenarios number (scenario : remaining) = do
     putStrLn ("\nScenario " ++ show number ++ ": " ++ scenarioName scenario)
     putStrLn ("Move as: " ++ show (movingColor scenario))
-    putStrLn ("Objective: " ++ objectiveText scenario)
     completed <- playScenario scenario (startScenario scenario)
     if completed then runScenarios (number + 1) remaining else pure False
 
 playScenario :: Scenario -> GameState -> IO Bool
 playScenario scenario gameState = do
     printBoard (board gameState)
+    putStrLn ("Objective: " ++ objectiveText scenario)
     putStr "Piece location (x y): "
     input <- readInput
     case input of
